@@ -1,0 +1,96 @@
+
+function startVoiceScenario() {
+  const area = document.getElementById("voiceArea");
+
+  area.innerHTML = `
+    <h3>Виртуальная мама пациента</h3>
+    <p id="dialog">
+      Доктор, у моего ребёнка температура,
+      кашель и появилась сыпь. Помогите нам!
+    </p>
+    <input id="voiceAnswer"
+      placeholder="Введите свой вопрос..." />
+    <button onclick="sendVoiceAnswer()">Отправить</button>
+    <button onclick="listenToStudent()">🎤 Говорить</button>
+    <button onclick="stopPatientVoice()">Остановить звук</button>
+    <p id="voiceStatus">Симулятор готов</p>
+  `;
+}
+
+function sendVoiceAnswer() {
+  const input = document.getElementById("voiceAnswer");
+  const question = input.value.trim().toLowerCase();
+
+  if (!question) return;
+
+  let reply = "Мама: Простите, доктор, я не совсем поняла вопрос.";
+
+  if (question.includes("привив")) {
+    reply = "Мама: Я не помню, все ли прививки получил ребёнок.";
+  } else if (question.includes("контакт")) {
+    reply = "Мама: В детском саду недавно были заболевшие дети.";
+  } else if (question.includes("температур")) {
+    reply = "Мама: Температура держится уже третий день.";
+  } else if (question.includes("сып")) {
+    reply = "Мама: Сыпь сначала появилась на лице, затем распространилась дальше.";
+  } else if (question.includes("кашель")) {
+    reply = "Мама: У ребёнка сухой кашель и насморк.";
+  }
+
+  document.getElementById("dialog").textContent = reply;
+  input.value = "";
+  speakPatient(reply);
+}
+
+function speakPatient(text) {
+  if (!("speechSynthesis" in window)) return;
+
+  speechSynthesis.cancel();
+
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = "ru-RU";
+  speech.rate = 0.9;
+
+  speechSynthesis.speak(speech);
+}
+
+function listenToStudent() {
+  const Recognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+  if (!Recognition) {
+    alert("Используйте текстовый ввод. Распознавание речи недоступно.");
+    return;
+  }
+
+  const recognition = new Recognition();
+  recognition.lang = "ru-RU";
+
+  recognition.onstart = () => {
+    document.getElementById("voiceStatus").textContent =
+      "Слушаю ваш вопрос...";
+  };
+
+  recognition.onresult = event => {
+    document.getElementById("voiceAnswer").value =
+      event.results[0][0].transcript;
+
+    sendVoiceAnswer();
+    document.getElementById("voiceStatus").textContent =
+      "Ответ получен";
+  };
+
+  recognition.onerror = () => {
+    document.getElementById("voiceStatus").textContent =
+      "Проверьте доступ к микрофону";
+  };
+
+  recognition.start();
+}
+
+function stopPatientVoice() {
+  if ("speechSynthesis" in window) {
+    speechSynthesis.cancel();
+  }
+}
