@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pediatric Clinical Simulator</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="logo">🩺 PEDIATRIC CLINICAL SIMULATOR</div>
+  <p>Интерактивная платформа клинического обучения по педиатрии</p>
+</header>
+
+<nav>
+  <a href="#home">Главная</a>
+  <a href="#simulator">Симулятор</a>
+  <a href="#cases">Клинические случаи</a>
+  <a href="#knowledge">База знаний</a>
+  <a href="#tests">Тестирование</a>
+</nav>
+
+<main id="home">
+  <section class="hero">
+    <h1>Добро пожаловать!</h1>
+    <h2>Современное обучение педиатрии с использованием ИИ</h2>
+    <p>
+      Изучайте инфекционные заболевания детского возраста,
+      тренируйте клиническое мышление и отрабатывайте
+      навыки общения с виртуальным пациентом.
+    </p>
+  </section>
+
+  <section class="modules">
+    <article class="card" id="simulator">
+      <h3>🎤 Голосовой симулятор</h3>
+      <p>Общение с виртуальным пациентом.</p>
+      <button onclick="openModule('voice')">Начать</button>
+    </article>
+
+    <article class="card" id="cases">
+      <h3>🩺 Клинические случаи</h3>
+      <p>Разбор клинических ситуаций.</p>
+      <button onclick="openModule('cases')">Открыть</button>
+    </article>
+
+    <article class="card" id="knowledge">
+      <h3>📚 База знаний</h3>
+      <p>Изучение инфекционных заболеваний.</p>
+      <button onclick="openModule('knowledge')">Изучить</button>
+    </article>
+
+    <article class="card" id="tests">
+      <h3>📝 Тестирование</h3>
+      <p>Проверка знаний студентов.</p>
+      <button onclick="openModule('tests')">Пройти тест</button>
+    </article>
+  </section>
+
+  <section class="card">
+    <h2>Учебный модуль: воздушно-капельные инфекции</h2>
+    <ul>
+      <li>Корь</li>
+      <li>Краснуха</li>
+      <li>Эпидемический паротит</li>
+      <li>Коклюш</li>
+      <li>Ветряная оспа</li>
+    </ul>
+  </section>
+
+  <section id="moduleContent" class="card">
+    Выберите интересующий учебный модуль.
+  </section>
+</main>
+
+<footer>
+  PEDIATRIC CLINICAL SIMULATOR © 2026
+  <p>Учебный проект. Не предназначен для самостоятельной диагностики.</p>
+</footer>
+
+<script src="js/cases.js"></script>
+<script src="js/voice.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
