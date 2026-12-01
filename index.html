@@ -1,86 +1,125 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pediatric Clinical Simulator</title>
-<link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SMART PEDIATRICS — учебный педиатрический клинический симулятор">
+  <title>SMART PEDIATRICS — Педиатрический клинический симулятор</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
-<header class="header">
-  <div class="logo">🩺 PEDIATRIC CLINICAL SIMULATOR</div>
-  <p>Интерактивная платформа клинического обучения по педиатрии</p>
+<header class="topbar">
+  <a class="brand" href="#home" aria-label="SMART PEDIATRICS — главная">
+    <span class="brand-mark">✚</span><span><b>SMART PEDIATRICS</b><small>Педиатрический клинический симулятор</small></span>
+  </a>
+  <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button>
+  <nav id="mainNav">
+    <a href="#home" data-view="home">Главная</a>
+    <a href="#voice" data-view="voice">Голосовой симулятор</a>
+    <a href="#cases" data-view="cases">Клинические случаи</a>
+    <a href="#knowledge" data-view="knowledge">База знаний</a>
+    <a href="#tests" data-view="tests">Тестирование</a>
+    <a href="#progress" data-view="progress">Мой прогресс</a>
+  </nav>
 </header>
 
-<nav>
-  <a href="#home">Главная</a>
-  <a href="#simulator">Симулятор</a>
-  <a href="#cases">Клинические случаи</a>
-  <a href="#knowledge">База знаний</a>
-  <a href="#tests">Тестирование</a>
-</nav>
-
-<main id="home">
-  <section class="hero">
-    <h1>Добро пожаловать!</h1>
-    <h2>Современное обучение педиатрии с использованием ИИ</h2>
-    <p>
-      Изучайте инфекционные заболевания детского возраста,
-      тренируйте клиническое мышление и отрабатывайте
-      навыки общения с виртуальным пациентом.
-    </p>
+<main class="container">
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">ОБУЧЕНИЕ • КЛИНИЧЕСКОЕ МЫШЛЕНИЕ • ПРАКТИКА</span>
+        <h1>Учитесь принимать<br><em>клинические решения</em></h1>
+        <p>Интерактивная учебная среда для студентов и ординаторов педиатрического профиля: клинические сценарии, виртуальный опрос, база знаний и проверка знаний.</p>
+        <div class="hero-actions">
+          <button class="btn primary" data-go="cases">Начать клинический разбор</button>
+          <button class="btn secondary" data-go="voice">Открыть голосовой симулятор</button>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orb">✚</div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><span class="art-label">PEDIATRIC<br>LEARNING LAB</span></div>
+    </div>
+    <div class="stats-grid">
+      <article class="stat-card"><span class="stat-icon">◉</span><strong>20</strong><span>учебных клинических сценариев</span></article>
+      <article class="stat-card"><span class="stat-icon">▤</span><strong>100</strong><span>вопросов в тестовом банке</span></article>
+      <article class="stat-card"><span class="stat-icon">⌕</span><strong>10</strong><span>тематических разделов базы знаний</span></article>
+      <article class="stat-card"><span class="stat-icon">◖</span><strong>2</strong><span>режима симулятора: текст и голос</span></article>
+    </div>
+    <div class="section-heading"><div><span class="eyebrow">УЧЕБНЫЕ ИНСТРУМЕНТЫ</span><h2>Выберите формат обучения</h2></div></div>
+    <div class="feature-grid">
+      <button class="feature-card" data-go="voice"><span class="feature-icon">🎙</span><b>Виртуальный опрос</b><span>Соберите анамнез у виртуального родителя, используя текст или голос.</span><i>Перейти →</i></button>
+      <button class="feature-card" data-go="cases"><span class="feature-icon">🩺</span><b>Клинические случаи</b><span>Разбирайте жалобы, анамнез, осмотр, диагностику и тактику.</span><i>Перейти →</i></button>
+      <button class="feature-card" data-go="knowledge"><span class="feature-icon">📚</span><b>База знаний</b><span>Повторяйте ключевые понятия, алгоритмы и профилактику.</span><i>Перейти →</i></button>
+      <button class="feature-card" data-go="tests"><span class="feature-icon">✓</span><b>Тестирование</b><span>100 вопросов с обратной связью и итоговым результатом.</span><i>Перейти →</i></button>
+    </div>
+    <div class="notice"><b>Важно:</b> платформа предназначена для учебных целей. Сценарии не заменяют клинические рекомендации, очную оценку пациента и решения лечащего врача. Медицинские решения следует сверять с действующими национальными протоколами.</div>
   </section>
 
-  <section class="modules">
-    <article class="card" id="simulator">
-      <h3>🎤 Голосовой симулятор</h3>
-      <p>Общение с виртуальным пациентом.</p>
-      <button onclick="openModule('voice')">Начать</button>
-    </article>
-
-    <article class="card" id="cases">
-      <h3>🩺 Клинические случаи</h3>
-      <p>Разбор клинических ситуаций.</p>
-      <button onclick="openModule('cases')">Открыть</button>
-    </article>
-
-    <article class="card" id="knowledge">
-      <h3>📚 База знаний</h3>
-      <p>Изучение инфекционных заболеваний.</p>
-      <button onclick="openModule('knowledge')">Изучить</button>
-    </article>
-
-    <article class="card" id="tests">
-      <h3>📝 Тестирование</h3>
-      <p>Проверка знаний студентов.</p>
-      <button onclick="openModule('tests')">Пройти тест</button>
-    </article>
+  <section id="view-voice" class="view">
+    <div class="page-heading"><span class="eyebrow">ИНТЕРАКТИВНАЯ ПРАКТИКА</span><h1>Голосовой клинический симулятор</h1><p>Проведите учебный опрос родителя ребёнка с симптомами инфекционного заболевания.</p></div>
+    <div class="two-col">
+      <aside class="panel scenario-panel">
+        <h3>Настройки сценария</h3>
+        <label for="voiceScenario">Клиническая тема</label>
+        <select id="voiceScenario">
+          <option value="general">Лихорадка, кашель и сыпь (смешанный сценарий)</option>
+          <option value="measles">Подозрение на корь</option>
+          <option value="chickenpox">Подозрение на ветряную оспу</option>
+          <option value="mumps">Подозрение на эпидемический паротит</option>
+          <option value="pertussis">Подозрение на коклюш</option>
+          <option value="rubella">Подозрение на краснуху</option>
+        </select>
+        <div class="scenario-note"><b>Задача:</b> уточнить жалобы, начало и динамику заболевания, контакты, вакцинацию, тревожные признаки и факторы риска.</div>
+        <button class="btn primary full" id="startVoice">Начать консультацию</button>
+        <button class="btn subtle full" id="resetVoice">Сбросить сценарий</button>
+        <div class="voice-capability" id="voiceCapability">Проверка возможностей браузера…</div>
+      </aside>
+      <section class="panel chat-panel">
+        <div class="chat-header"><div class="avatar">М</div><div><b>Мама пациента</b><small id="chatSubtitle">Виртуальный собеседник • учебный сценарий</small></div><span class="live-pill">SIMULATION</span></div>
+        <div id="chatMessages" class="chat-messages"><div class="empty-chat">Нажмите «Начать консультацию», чтобы начать диалог.</div></div>
+        <div class="chat-controls">
+          <textarea id="voiceInput" rows="2" placeholder="Напишите вопрос родителю… (например: Когда появилась температура?)" disabled></textarea>
+          <div class="chat-buttons"><button class="btn primary" id="sendVoice" disabled>Отправить</button><button class="btn secondary" id="listenVoice" disabled>🎙 Говорить</button><button class="btn subtle" id="stopSpeech">Остановить озвучивание</button></div>
+          <small id="voiceStatus" class="muted">Голосовой ввод зависит от поддержки браузера и разрешения на микрофон. Текстовый режим доступен независимо от микрофона.</small>
+        </div>
+      </section>
+    </div>
+    <div class="panel reflection-panel"><div><h3>Разбор консультации</h3><p>После завершения диалога получите учебную обратную связь по собранным данным.</p></div><button class="btn secondary" id="finishVoice" disabled>Завершить и оценить</button><div id="voiceFeedback" class="feedback-area"></div></div>
   </section>
 
-  <section class="card">
-    <h2>Учебный модуль: воздушно-капельные инфекции</h2>
-    <ul>
-      <li>Корь</li>
-      <li>Краснуха</li>
-      <li>Эпидемический паротит</li>
-      <li>Коклюш</li>
-      <li>Ветряная оспа</li>
-    </ul>
+  <section id="view-cases" class="view">
+    <div class="page-heading"><span class="eyebrow">КЛИНИЧЕСКОЕ МЫШЛЕНИЕ</span><h1>Клинические ситуации</h1><p>20 учебных сценариев с этапами клинического разбора. Выберите случай и откройте подробности.</p></div>
+    <div class="toolbar"><input id="caseSearch" type="search" placeholder="Поиск по заболеванию или симптомам…"><select id="caseFilter"><option value="all">Все темы</option><option value="measles">Корь</option><option value="rubella">Краснуха</option><option value="mumps">Эпидемический паротит</option><option value="pertussis">Коклюш</option><option value="chickenpox">Ветряная оспа</option></select></div>
+    <div id="caseGrid" class="case-grid"></div>
+    <div id="caseDetail" class="panel case-detail hidden"></div>
   </section>
 
-  <section id="moduleContent" class="card">
-    Выберите интересующий учебный модуль.
+  <section id="view-knowledge" class="view">
+    <div class="page-heading"><span class="eyebrow">УЧЕБНЫЕ МАТЕРИАЛЫ</span><h1>База знаний</h1><p>Краткие структурированные конспекты по воздушно-капельным и другим инфекциям детского возраста.</p></div>
+    <div class="toolbar"><input id="knowledgeSearch" type="search" placeholder="Найти тему, симптом или термин…"></div>
+    <div class="knowledge-layout"><div id="knowledgeList" class="knowledge-list"></div><article id="knowledgeArticle" class="panel knowledge-article"><div class="empty-chat">Выберите тему слева, чтобы открыть учебный материал.</div></article></div>
+    <div class="notice">Материалы являются учебным обзором. Для практической работы сверяйте диагностику, изоляцию, лечение и вакцинацию с актуальными национальными клиническими протоколами и официальными источниками.</div>
+  </section>
+
+  <section id="view-tests" class="view">
+    <div class="page-heading"><span class="eyebrow">ПРОВЕРКА ЗНАНИЙ</span><h1>Тестирование</h1><p>100 вопросов по педиатрии и инфекционным заболеваниям. Выберите тему или пройдите полный тест.</p></div>
+    <div class="panel test-setup" id="testSetup">
+      <label for="testTopic">Тема тестирования</label><select id="testTopic"><option value="all">Все темы — 100 вопросов</option><option value="measles">Корь</option><option value="rubella">Краснуха</option><option value="mumps">Эпидемический паротит</option><option value="pertussis">Коклюш</option><option value="chickenpox">Ветряная оспа</option><option value="general">Общие вопросы педиатрии и инфекционного контроля</option></select>
+      <label for="testCount">Количество вопросов</label><select id="testCount"><option value="10">10 вопросов</option><option value="20">20 вопросов</option><option value="all">Все вопросы выбранной темы</option></select>
+      <button class="btn primary" id="beginTest">Начать тест</button>
+    </div>
+    <div id="testArea" class="panel test-area hidden"></div>
+    <div id="testSummary" class="panel hidden"></div>
+  </section>
+
+  <section id="view-progress" class="view">
+    <div class="page-heading"><span class="eyebrow">ОБУЧЕНИЕ</span><h1>Мой прогресс</h1><p>Результаты тестирования сохраняются в этом браузере на данном устройстве.</p></div>
+    <div id="progressContent" class="panel"></div>
+    <button class="btn subtle" id="clearProgress">Сбросить локальную историю</button>
   </section>
 </main>
-
-<footer>
-  PEDIATRIC CLINICAL SIMULATOR © 2026
-  <p>Учебный проект. Не предназначен для самостоятельной диагностики.</p>
-</footer>
-
+<footer><b>SMART PEDIATRICS</b><span>Учебный педиатрический клинический симулятор</span><small>© 2026 • Не является медицинской информационной системой</small></footer>
+<script src="js/knowledge.js"></script>
 <script src="js/cases.js"></script>
+<script src="js/tests.js"></script>
 <script src="js/voice.js"></script>
 <script src="js/app.js"></script>
 </body>
